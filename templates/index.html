@@ -220,7 +220,7 @@
             <span>Predict House Price</span>
         </div>
 
-        <form action="/predict" method="post">
+        <form action="/predict" method="POST">
 
             <!-- PROPERTY INFORMATION -->
 
@@ -276,7 +276,6 @@
 
             </div>
 
-
             <!-- PROPERTY CONDITION -->
 
             <div class="section-title">
@@ -325,7 +324,6 @@
 
             </div>
 
-
             <!-- CONSTRUCTION INFORMATION -->
 
             <div class="section-title">
@@ -353,40 +351,51 @@
 
             </div>
 
-
             <!-- LOCATION INFORMATION -->
 
             <div class="section-title">
                 04. Location Information
             </div>
 
-            <div class="input-group">
+            <div class="input-grid">
 
-                <label>City</label>
+                <div class="input-group">
+                    <label>City</label>
 
-                <select name="city" required>
+                    <select name="city" required>
+                        <option value="" disabled selected>Select city</option>
 
-                    <option value="" disabled selected>
-                        Select city
-                    </option>
+                        {% for city in cities %}
+                        <option value="{{ city }}">
+                            {{ city }}
+                        </option>
+                        {% endfor %}
 
-                    {% for city in cities %}
-                    <option value="{{ city }}">
-                        {{ city }}
-                    </option>
-                    {% endfor %}
+                    </select>
+                </div>
 
-                </select>
+                <div class="input-group">
+                    <label>Country</label>
+
+                    <select name="country" required>
+                        <option value="" disabled selected>Select country</option>
+
+                        {% for country in countries %}
+                        <option value="{{ country }}">
+                            {{ country }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
 
             </div>
-
 
             <button type="submit" class="predict-btn">
                 Predict House Price
             </button>
 
         </form>
-
 
         {% if prediction_text %}
 
@@ -403,7 +412,6 @@
         </div>
 
         {% endif %}
-
 
         <div class="footer">
             House Price Prediction • Machine Learning Regression Project
